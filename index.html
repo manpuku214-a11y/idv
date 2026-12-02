@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第五人格 定型文</title>
+<meta name="theme-color" content="#8e1b33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="定型文">
+<style>
+/*
+VOICE: 試合中に片手で引く道具．速く，迷わない．
+IDEA: 荘園の招待状の束 — 1枚ずつの札をタップでコピー．
+PICTURE: 札そのものが主役．大きな中国語，下に読みと意味．
+COLOUR and TYPE: 臙脂を主色，すみれ灰を補助，暗い屋敷の夜．見出しは明朝，中国語は Noto Sans SC．
+LAYOUT: 上に固定タブと検索，下に札のグリッド．スマホは1列．
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f1f4,#140e16);--card:light-dark(#ffffff,#1f1622);--ink:light-dark(#1d1420,#efe8f1);
+--sub:light-dark(#62566a,#a99cb0);--line:light-dark(#ddd5e0,#34283a);--acc:light-dark(#8e1b33,#ec6b84);
+--accbg:light-dark(#f6e3e7,#3a1722);--tag:light-dark(#3d5c4f,#8fd3b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(4vw,14px) 6px;max-width:1100px;margin:auto}
+h1{font:700 clamp(24px,6vw,34px)/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;margin:0 0 4px;color:var(--acc)}
+.lead{margin:0;color:var(--sub);font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.barin{max-width:1100px;margin:auto;padding:10px max(4vw,14px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Hiragino Sans","Noto Sans JP",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab:focus-visible,.card:focus-visible,input:focus-visible,.cp:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+input{width:100%;min-height:44px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:14px max(4vw,14px) 90px}
+.note{font-size:14px;color:var(--sub);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.card{position:relative;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px 12px;cursor:pointer;font:inherit;transition:transform .12s}
+.card:active{transform:scale(.98)}
+.zh{font:700 26px/1.25 "PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;display:block;padding-right:58px}
+.kana{display:block;color:var(--acc);font-weight:700;font-size:15px;margin-top:4px}
+.mean{display:block;color:var(--sub);font-size:15px;margin-top:2px}
+.dict{position:absolute;top:12px;right:12px;font-size:13px;font-weight:700;color:var(--tag);border:1px solid currentColor;border-radius:8px;padding:1px 7px}
+.empty{color:var(--sub);padding:30px 0;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--sub);font-weight:700}
+td.y{font-weight:700;color:var(--acc);white-space:nowrap}
+td.w{font:700 20px "PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.cp{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--accbg);color:var(--acc);font:700 14px "Hiragino Sans","Noto Sans JP",sans-serif;cursor:pointer;white-space:nowrap}
+ol{padding-left:1.3em;margin:14px 0 0;color:var(--sub);font-size:15px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-weight:700;font-size:15px;transition:.2s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.card,#toast{transition:none}}
+@media(max-width:600px){.zh{font-size:24px}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>第五人格 チャット定型文</h1>
+<p class="lead">札をタップするとコピーされます．<b style="color:var(--tag)">辞書</b>マークはユーザー辞書への登録がおすすめのものです．</p>
+</header>
+<div class="bar"><div class="barin">
+<div class="tabs" role="tablist" id="tabs"></div>
+<input id="q" type="search" placeholder="日本語・中国語・読みで検索" aria-label="検索">
+</div></div>
+<main id="main"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const D={
+praise:{n:"褒め",l:[
+["666","リウリウリウ","うますぎ，ナイス","ろくろく"],
+["太秀了","タイ シウ ラ","魅せプレイすぎ","しう"],
+["nb","ニウビー","すげー"],
+["溜得好","リウ ダ ハオ","チェイスうまい","ちぇいす"],
+["救得漂亮","ジウ ダ ピャオリャン","救助ナイス","ないすきゅう"],
+["带飞了","ダイフェイ ラ","キャリーしてくれた"],
+["大佬带带我","ダーラオ ダイダイ ウォ","うまい人，連れてって"],
+["稳","ウェン","安定してる，頼れる"],
+["yyds","ワイワイディーエス","永遠の神（最大級の褒め）"],
+["人皇","レンホアン","最強サバイバー"],
+["屠皇","トゥーホアン","最強ハンター"]]},
+thanks:{n:"感謝・謝罪",l:[
+["谢谢","シエシエ","ありがとう","ありがと"],
+["谢谢救我","シエシエ ジウ ウォ","助けてくれてありがとう","たすかった"],
+["辛苦了","シンクー ラ","お疲れさま"],
+["对不起","ドゥイブチー","ごめん","ごめん"],
+["抱歉，我的锅","バオチエン，ウォ ダ グオ","ごめん，俺のせい","おれのせい"],
+["不好意思","ブーハオイース","すみません"],
+["加油","ジアヨウ","がんばろう","がんば"],
+["gg","ジージー","おつかれ（試合終了）"]]},
+call:{n:"試合中",l:[
+["我来救","ウォ ライ ジウ","俺が救助行く","いく"],
+["别救","ビエ ジウ","救助に来ないで"],
+["我被追","ウォ ベイ ジュイ","追われてる","おわれ"],
+["快修机","クアイ シウジー","早く解読して","かいどく"],
+["压机","ヤージー","解読を99%で止めて"],
+["开门","カイメン","ゲート開けて"],
+["屠夫在这","トゥーフー ザイ ジャー","ハンターここにいる"],
+["小心","シャオシン","気をつけて"],
+["等我","ダン ウォ","待って"],
+["走","ゾウ","行こう，逃げて"],
+["投降吧","トウシャン バ","投降しよう"]]},
+taunt:{n:"煽り返し",l:[
+["啊对对对","アー ドゥイドゥイドゥイ","はいはい，そうですね"],
+["你行你上","ニー シン ニー シャン","文句あるならお前がやれ"],
+["菜就多练","ツァイ ジウ ドゥオ リエン","下手なら練習しろ"],
+["就这？","ジウ ジャー？","それだけ？"],
+["别急","ビエ ジー","焦るなって"],
+["笑死","シャオスー","草，笑える"],
+["我谢谢你","ウォ シエシエ ニー","どうもありがとね（皮肉）"]]}
+};
+const keys=Object.keys(D).concat("dict");
+const names={dict:"辞書登録"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tabs=document.getElementById("tabs"),main=document.getElementById("main"),q=document.getElementById("q"),toast=document.getElementById("toast");
+let cur="praise";
+try{const s=localStorage.getItem("idv-tab");if(keys.includes(s))cur=s}catch(e){}
+const all=()=>Object.values(D).flatMap(g=>g.l);
+const card=p=>`<button class="card" data-c="${esc(p[0])}"><span class="zh">${esc(p[0])}</span><span class="kana">${esc(p[1])}</span><span class="mean">${esc(p[2])}</span>${p[3]?'<span class="dict">辞書</span>':''}</button>`;
+function render(){
+  tabs.innerHTML=keys.map(k=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${k===cur&&!q.value}">${names[k]||D[k].n}</button>`).join("");
+  const term=q.value.trim().toLowerCase();
+  if(term){
+    const r=all().filter(p=>p.slice(0,3).join(" ").toLowerCase().includes(term));
+    main.innerHTML=r.length?`<div class="grid">${r.map(card).join("")}</div>`:'<p class="empty">見つかりませんでした</p>';return;
+  }
+  if(cur==="dict"){
+    const r=all().filter(p=>p[3]);
+    main.innerHTML=`<p class="note">左の「よみ」で打つと，右の中国語に変換されるように登録します．「単語」をコピーして貼り付けてください．</p>
+<table><thead><tr><th>よみ</th><th>単語</th><th>意味</th><th></th></tr></thead><tbody>${r.map(p=>`<tr><td class="y">${esc(p[3])}</td><td class="w">${esc(p[0])}</td><td>${esc(p[2])}</td><td><button class="cp" data-c="${esc(p[0])}">コピー</button></td></tr>`).join("")}</tbody></table>
+<ol><li><b>iPhone：</b>設定 → 一般 → キーボード → ユーザ辞書 → ＋</li><li><b>Android（Gboard）：</b>設定 → 単語リスト → 単語リスト → 日本語 → ＋</li><li>「単語」に中国語，「よみ」にひらがなを入れて保存します．</li></ol>`;
+    return;
+  }
+  main.innerHTML=`<div class="grid">${D[cur].l.map(card).join("")}</div>`;
+}
+let tt;
+function show(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1300)}
+async function copy(t){
+  try{await navigator.clipboard.writeText(t);show("コピーしました："+t)}
+  catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();show(ok?"コピーしました："+t:"長押しでコピーしてください")}
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;cur=b.dataset.k;q.value="";try{localStorage.setItem("idv-tab",cur)}catch(_){}render();window.scrollTo({top:0})});
+main.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)copy(b.dataset.c)});
+q.addEventListener("input",render);
+render();
+if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+}
+</script>
+</body>
+</html>
