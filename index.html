@@ -34,17 +34,21 @@ h1{font:700 clamp(24px,6vw,34px)/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Se
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Hiragino Sans","Noto Sans JP",sans-serif;cursor:pointer}
 .tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.tab:focus-visible,.card:focus-visible,input:focus-visible,.cp:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.tab:focus-visible,.hit:focus-visible,summary:focus-visible,input:focus-visible,.cp:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
 input{width:100%;min-height:44px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 main{max-width:1100px;margin:auto;padding:14px max(4vw,14px) 90px}
 .note{font-size:14px;color:var(--sub);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
-.card{position:relative;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px 12px;cursor:pointer;font:inherit;transition:transform .12s}
-.card:active{transform:scale(.98)}
+.card{position:relative;border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden}
+.hit{display:block;text-align:left;width:100%;border:0;background:none;color:var(--ink);padding:14px 16px 10px;cursor:pointer;font:inherit;transition:transform .12s}
+.hit:active{transform:scale(.98)}
+details{border-top:1px solid var(--line);padding:0 16px}
+summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:14px;color:var(--tag)}
+details p{margin:0 0 12px;font-size:15px;line-height:1.7}
 .zh{font:700 26px/1.25 "PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;display:block;padding-right:58px}
 .kana{display:block;color:var(--acc);font-weight:700;font-size:15px;margin-top:4px}
 .mean{display:block;color:var(--sub);font-size:15px;margin-top:2px}
-.dict{position:absolute;top:12px;right:12px;font-size:13px;font-weight:700;color:var(--tag);border:1px solid currentColor;border-radius:8px;padding:1px 7px}
+.dict{position:absolute;top:12px;right:12px;pointer-events:none;font-size:13px;font-weight:700;color:var(--tag);border:1px solid currentColor;border-radius:8px;padding:1px 7px}
 .empty{color:var(--sub);padding:30px 0;text-align:center}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
@@ -62,7 +66,7 @@ ol{padding-left:1.3em;margin:14px 0 0;color:var(--sub);font-size:15px}
 <body>
 <header>
 <h1>第五人格 チャット定型文</h1>
-<p class="lead">札をタップするとコピーされます．<b style="color:var(--tag)">辞書</b>マークはユーザー辞書への登録がおすすめのものです．</p>
+<p class="lead">札をタップするとコピーされます．「解説」を開くとニュアンスと使い方が読めます．<b style="color:var(--tag)">辞書</b>マークはユーザー辞書への登録がおすすめのものです．</p>
 </header>
 <div class="bar"><div class="barin">
 <div class="tabs" role="tablist" id="tabs"></div>
@@ -72,6 +76,7 @@ ol{padding-left:1.3em;margin:14px 0 0;color:var(--sub);font-size:15px}
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 {
+const N={"666": "「6（liù）」が「溜（なめらか）」と同じ音なので，「プレイが鮮やか」という意味になります．褒め言葉の中で一番軽く，誰にでも気軽に使えます．「6」だけでもよく，「66666」と増やすほど強調になります．ただしミスの直後に言うと「さすがっすね（笑）」という皮肉になります．", "太秀了": "「秀」は英語の show から来ていて，「見せつける」という意味です．トリッキーな操作や魅せプレイに驚いたときに使います．「秀啊」「天秀」とも言います．逆に「别秀了」は「調子に乗るな」という意味で，自分がミスしたときの自虐にも使えます．", "nb": "「牛逼」の略で，強い賞賛です．友達やゲーム仲間とのノリで使い，目上の人には使いません．漢字の「牛逼」はチャットで伏せ字にされやすいので，ローマ字の nb か「牛」にします．", "溜得好": "「溜」は第五人格でハンターを引き回すこと（溜鬼）です．チェイスで長く時間を稼いだ味方に言います．「溜了100秒」のように秒数をつけて褒めるのも定番です．", "救得漂亮": "「漂亮」は「きれい」という意味です．救助のタイミングや，救助後の立ち回りが完璧だったときに使います．救助された側から言うと感謝の意味も伝わります．", "带飞了": "「連れて飛ぶ」，つまり「キャリーしてくれた」という意味です．試合後に「谢谢大佬带飞」（キャリーありがとう）とセットで言うのが自然です．", "大佬带带我": "上手い人に「連れてって」とへりくだる，半分冗談のノリです．試合後にフレンド申請する前のひと言としてよく使います．", "稳": "「安定」「確実」という意味です．「稳了」は「勝ち確」，「稳住」は「落ち着いて」になります．頼れる味方には「你好稳」と言います．", "yyds": "「永远的神」の頭文字で，最大級の褒め言葉です．ネットミーム寄りで少し前に流行った言葉ですが，今も通じます．キャラや推しプレイヤーにもよく使います．", "人皇": "トップクラスのサバイバーを指す称号です．味方を「人皇来了」（人皇が来た）と大げさに持ち上げる冗談としても使います．", "屠皇": "トップクラスのハンターを指します．相手ハンターが強すぎたときに「遇到屠皇了」（屠皇に当たった）と嘆くのにも使います．", "谢谢": "基本の「ありがとう」です．もっと軽く言うなら「谢啦（シエラ）」，「thx」でも通じます．", "谢谢救我": "救助してもらった直後の定番のお礼です．救助のたびに言うと，チームの雰囲気が良くなります．", "辛苦了": "「お疲れさま」という意味です．試合後に言うほか，チェイスや救助で負担が大きかった味方をねぎらうときにも使います．上下関係なく使えます．", "对不起": "ちゃんとした謝罪で，ゲームでは少し重めです．軽く謝るなら「抱歉」や「sorry」の方が自然です．", "抱歉，我的锅": "「锅（鍋）」は「責任」という意味のスラングです（背锅＝責任をかぶる）．ミスを素直に認める定番の言い方で，「我的我的」（俺の俺の）と短く言うこともあります．", "不好意思": "軽い「すみません」です．通路をふさいだ，邪魔した，くらいのちょっとしたことに使います．", "加油": "「がんばろう」という意味です．試合の最初や，不利なときに味方を励ますのに使います．", "gg": "Good Game の略で，試合終了時のあいさつです．ただし試合の途中で言うと「もう負けた」という意味になるので，味方を怒らせることがあります．", "我来救": "「俺が救助に行く」という宣言です．救助が被らないように，文字でも伝えておくと親切です．", "别救": "「救助に来ないで」という意味です．ハンターが椅子の前で待っている（守椅）ときに使い，「别救了，屠夫守椅」のように理由を添えます．", "我被追": "「追われてる」という報告です．他の人に「今のうちに解読を進めて」と伝える意味もあります．", "快修机": "解読を急かす言い方です．言い方次第では責めているように聞こえるので，「修机修机」と軽く言うか，「加油修机」とすると角が立ちません．", "压机": "解読を99%で止めておく戦術です．救助やゲート開放のタイミングに合わせて一気に通電させたいときに指示します．", "开门": "通電後に「ゲートを開けて」と伝えます．「我开门」なら「俺が開ける」です．", "屠夫在这": "ハンターの位置の報告です．「屠夫在医院」（病院にいる）のように場所を入れると，もっと伝わります．", "小心": "「気をつけて」という意味です．ハンターが近づいているときや，危ない場面で使います．", "等我": "「待って」という意味です．一緒に脱出するときや，救助の合わせに使います．", "走": "「行こう」「逃げよう」という意味です．「快走」なら「早く逃げて」になります．", "投降吧": "第五人格の投降投票を提案するときに言います．諦めが早いと嫌がる人もいるので，明らかに負けているときだけにします．", "啊对对对": "相手の言い分を「はいはい」と適当に流す言い方です．まともに取り合っていないことが伝わるので，かなり煽りになります．", "你行你上": "「文句があるならお前がやれ」という意味で，ネットの定番の返しです．言うと喧嘩になりやすいです．", "菜就多练": "「下手なら練習しろ」という意味で，最近流行ったミームです．かなり刺さる煽りなので，冗談の通じる相手にだけ使います．", "就这？": "「え，それだけ？」と相手を見下す挑発です．弱かったハンターや，文句ばかり言う相手に使います．", "别急": "「焦るなよ」という意味です．怒っている相手に言う定番の煽りで，「急了」（キレてる）とセットで使われます．", "笑死": "「笑い死ぬ」，つまり「草」という意味です．普通に面白いときにも，相手を笑う煽りにも使えます．", "我谢谢你": "ミスされたときに言う「どうもありがとね」という皮肉です．本当のお礼のつもりなら「谢谢」だけにします．"};
 const D={
 praise:{n:"褒め",l:[
 ["666","リウリウリウ","うますぎ，ナイス","ろくろく"],
@@ -122,12 +127,12 @@ const tabs=document.getElementById("tabs"),main=document.getElementById("main"),
 let cur="praise";
 try{const s=localStorage.getItem("idv-tab");if(keys.includes(s))cur=s}catch(e){}
 const all=()=>Object.values(D).flatMap(g=>g.l);
-const card=p=>`<button class="card" data-c="${esc(p[0])}"><span class="zh">${esc(p[0])}</span><span class="kana">${esc(p[1])}</span><span class="mean">${esc(p[2])}</span>${p[3]?'<span class="dict">辞書</span>':''}</button>`;
+const card=p=>`<div class="card"><button class="hit" data-c="${esc(p[0])}"><span class="zh">${esc(p[0])}</span><span class="kana">${esc(p[1])}</span><span class="mean">${esc(p[2])}</span>${p[3]?'<span class="dict">辞書</span>':''}</button>${N[p[0]]?`<details><summary>解説</summary><p>${esc(N[p[0]])}</p></details>`:''}</div>`;
 function render(){
   tabs.innerHTML=keys.map(k=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${k===cur&&!q.value}">${names[k]||D[k].n}</button>`).join("");
   const term=q.value.trim().toLowerCase();
   if(term){
-    const r=all().filter(p=>p.slice(0,3).join(" ").toLowerCase().includes(term));
+    const r=all().filter(p=>(p.slice(0,3).join(" ")+(N[p[0]]||"")).toLowerCase().includes(term));
     main.innerHTML=r.length?`<div class="grid">${r.map(card).join("")}</div>`:'<p class="empty">見つかりませんでした</p>';return;
   }
   if(cur==="dict"){
